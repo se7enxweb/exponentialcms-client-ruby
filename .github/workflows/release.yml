@@ -85,5 +85,9 @@ jobs:
           ruby-version: "3.4"
           bundler-cache: true
       # rake release: builds the gem and pushes it; the tag exists already, so it neither tags nor pushes to git
+      # owner: the immutable id of the rubygems.org account that owns the gem; a pending trusted publisher accepts the
+      # first push only when it names this account (release-gem 1.5.0 or later passes it on)
       - if: env.SKIP != '1'
-        uses: rubygems/release-gem@v1
+        uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0
+        with:
+          owner: "258592"
