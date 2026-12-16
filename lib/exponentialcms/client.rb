@@ -143,19 +143,27 @@ module ExponentialCMS
     # @param timeout [Numeric, nil] seconds a request may take
     # @yieldparam connection [Faraday::Connection] to add middleware or choose another adapter
     def initialize(base_url, timeout: nil, &faraday)
-      config = Configuration.new
-      uri = URI.parse(base_url)
-      raise ArgumentError, "not an http(s) URL: #{base_url}" unless %w[http https].include?(uri.scheme)
-
-      config.scheme = uri.scheme
-      config.host = uri.port == uri.default_port ? uri.host : "#{uri.host}:#{uri.port}"
-      config.base_path = uri.path
-      config.timeout = timeout if timeout
-      config.configure_faraday_connection(&faraday) if faraday
-      @api_client = ApiClient.new(config)
+      @api_client = ApiClient.new(self.class.configuration(base_url, timeout, &faraday))
       @contract_api = ContractApi.new(@api_client)
       @content_api = ContentApi.new(@api_client)
       @classes_api = ClassesApi.new(@api_client)
+    end
+
+    # The configuration of the generated client for an API root.
+    # @param base_url [String] the API root, e.g. https://www.example.com/api/content/v1
+    # @param timeout [Numeric, nil] seconds a request may take
+    # @return [ExponentialCMS::Configuration]
+    def self.configuration(base_url, timeout = nil, &faraday)
+      uri = URI.parse(base_url)
+      raise ArgumentError, "not an http(s) URL: #{base_url}" unless %w[http https].include?(uri.scheme)
+
+      Configuration.new.tap do |config|
+        config.scheme = uri.scheme
+        config.host = uri.port == uri.default_port ? uri.host : "#{uri.host}:#{uri.port}"
+        config.base_path = uri.path
+        config.timeout = timeout if timeout
+        config.configure_faraday_connection(&faraday) if faraday
+      end
     end
 
     # The API version, the kernel version and the schema hashes (GET /version).
