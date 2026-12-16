@@ -10,12 +10,13 @@ IMAGE=docker.io/openapitools/openapi-generator-cli:v7.17.0
 out=build/openapi
 rm -rf "$out"
 mkdir -p "$out"
-# NORMALIZE_31SPEC: OpenAPI 3.1 nullable types (["string", "null"]) become nullable before generation, so the models
-# composed with allOf (Content of ContentBase) keep them nullable too. objectId (RichTextLink) is content_object_id in
+python3 scripts/flatten-allof.py schema/exponential-core.openapi.json "$out/contract.json"
+# NORMALIZE_31SPEC: OpenAPI 3.1 nullable types (["string", "null"]) become nullable before generation;
+# flatten-allof.py keeps them for Content (allOf [ContentBase]) as well. objectId (RichTextLink) is content_object_id in
 # Ruby: object_id is every Ruby object's own method.
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" "$IMAGE" generate --skip-validate-spec \
   --openapi-normalizer NORMALIZE_31SPEC=true \
-  -i /w/schema/exponential-core.openapi.json -g ruby -c /w/openapi-generator.yaml -o "/w/$out" \
+  -i "/w/$out/contract.json" -g ruby -c /w/openapi-generator.yaml -o "/w/$out" \
   --global-property apiTests=false,modelTests=false \
   --name-mappings objectId=content_object_id
 rm -rf lib/exponentialcms-client lib/exponentialcms-client.rb docs .openapi-generator
