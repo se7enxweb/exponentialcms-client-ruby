@@ -294,6 +294,24 @@ module ExponentialCMS
 
     private
 
+    # The generated client parses JSON with symbol keys; the fields of a content (whose shape depends on its class)
+    # are given with string keys at every depth, as JSON names them.
+    def with_string_keys(data)
+      contents = data.respond_to?(:items) ? Array(data.items) : [data]
+      contents.each do |content|
+        content.fields = deep_string_keys(content.fields) if content.respond_to?(:fields=) && content.fields
+      end
+      data
+    end
+
+    def deep_string_keys(value)
+      case value
+      when Hash then value.to_h { |key, item| [key.to_s, deep_string_keys(item)] }
+      when Array then value.map { |item| deep_string_keys(item) }
+      else value
+      end
+    end
+
     def read_options(lang, image_aliases, if_none_match)
       compact(lang: lang, image_aliases: image_aliases, if_none_match: if_none_match)
     end
@@ -304,7 +322,7 @@ module ExponentialCMS
 
     def send_request
       data, status, headers = yield
-      Response.new(data, status, headers)
+      Response.new(with_string_keys(data), status, headers)
     rescue ProblemError
       raise
     rescue ApiError => e

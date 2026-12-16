@@ -32,7 +32,7 @@ page = client.children(2, limit: 10, sort: 'PUBLISHED', order: 'DESC')
 page.items.each { |item| puts item.name }               # ExponentialCMS::Content
 client.each_child(2, classes: 'article') { |item| puts item.name }  # every page, following the cursors
 about = client.resolve('/About-us')
-about.fields['title']                                   # fields depend on the class: plain Ruby values
+about.fields['intro']['text']                           # fields depend on the class: Hash, Array, String ... with string keys
 client.search('team', parent_location_id: 2).total
 ```
 
