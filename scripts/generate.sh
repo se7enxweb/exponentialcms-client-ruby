@@ -10,7 +10,10 @@ IMAGE=docker.io/openapitools/openapi-generator-cli:v7.17.0
 out=build/openapi
 rm -rf "$out"
 mkdir -p "$out"
+# NORMALIZE_31SPEC: OpenAPI 3.1 nullable types (["string", "null"]) become nullable before generation, so the models
+# composed with allOf (Content of ContentBase) keep them nullable too.
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" "$IMAGE" generate --skip-validate-spec \
+  --openapi-normalizer NORMALIZE_31SPEC=true \
   -i /w/schema/exponential-core.openapi.json -g ruby -c /w/openapi-generator.yaml -o "/w/$out" \
   --global-property apiTests=false,modelTests=false
 rm -rf lib/exponentialcms-client lib/exponentialcms-client.rb docs .openapi-generator
