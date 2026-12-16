@@ -48,5 +48,5 @@ jobs:
       - run: gem build exponentialcms-client.gemspec
       - name: The built gem loads on its own
         run: |
-          gem install --local ./exponentialcms-client-$(cat VERSION).gem
+          gem install ./exponentialcms-client-$(cat VERSION).gem
           cd /tmp && ruby -e 'require "exponentialcms/client"; c = ExponentialCMS::Client.new("https://www.example.com/api/content/v1"); puts "PASS #{ExponentialCMS::VERSION} schema #{ExponentialCMS::Client.schema_hash} #{c.class}"'
