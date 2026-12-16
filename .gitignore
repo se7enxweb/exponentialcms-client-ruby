@@ -1,0 +1,9 @@
+build/
+pkg/
+*.gem
+Gemfile.lock
+.bundle/
+vendor/bundle/
+.yardoc/
+doc/
+coverage/

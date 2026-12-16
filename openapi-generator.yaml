@@ -1,0 +1,13 @@
+# OpenAPI Generator settings for the Ruby client (ruby generator, scripts/generate.sh).
+# faraday: Faraday 2 with its default adapter, Net::HTTP from the standard library: no native extension (typhoeus
+# needs libcurl), and any other adapter or middleware (retries, logging, instrumentation) can be plugged in.
+gemName: exponentialcms-client
+moduleName: ExponentialCMS
+gemVersion: 0.0.1
+library: faraday
+gemRequiredRubyVersion: '>= 3.1'
+gemHomepage: https://github.com/se7enxweb/exponentialcms-client-ruby
+gemAuthor: 7x
+gemAuthorEmail: info@se7enx.com
+gemSummary: Ruby client of the Exponential content REST API
+gemLicense: MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later
