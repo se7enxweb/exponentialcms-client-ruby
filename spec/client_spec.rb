@@ -11,8 +11,8 @@ RSpec.describe ExponentialCMS::Client do
   it 'reads the version and the schema hash header' do
     stub_request(:get, "#{base}/version")
       .with(headers: { 'Accept' => 'application/json' })
-      .to_return(body: fixture('version.json'), headers: json.merge('X-Exponential-Schema' => '89e87004e090',
-                                                                     'ETag' => '"v1"'))
+      .to_return(body: fixture('version.json'),
+                 headers: json.merge('X-Exponential-Schema' => '89e87004e090', 'ETag' => '"v1"'))
 
     response = client.version_response
 
@@ -57,10 +57,12 @@ RSpec.describe ExponentialCMS::Client do
 
   it 'follows the cursors through every page' do
     last = JSON.parse(fixture('children.json')).merge('nextCursor' => nil).to_json
-    stub_request(:get, "#{base}/locations/2/children").with(query: { 'limit' => '1' })
-                                                     .to_return(body: fixture('children.json'), headers: json)
-    stub_request(:get, "#{base}/locations/2/children").with(query: { 'limit' => '1', 'cursor' => 'bG9jOjU5' })
-                                                     .to_return(body: last, headers: json)
+    stub_request(:get, "#{base}/locations/2/children")
+      .with(query: { 'limit' => '1' })
+      .to_return(body: fixture('children.json'), headers: json)
+    stub_request(:get, "#{base}/locations/2/children")
+      .with(query: { 'limit' => '1', 'cursor' => 'bG9jOjU5' })
+      .to_return(body: last, headers: json)
 
     expect(client.each_child(2, limit: 1).map(&:id)).to eq([57, 57])
   end
@@ -88,7 +90,8 @@ RSpec.describe ExponentialCMS::Client do
 
   it 'raises a ProblemError with the typed problem' do
     stub_request(:get, "#{base}/content/999")
-      .to_return(status: 404, body: fixture('not-found.json'), headers: { 'Content-Type' => 'application/problem+json' })
+      .to_return(status: 404, body: fixture('not-found.json'),
+                 headers: { 'Content-Type' => 'application/problem+json' })
 
     expect { client.content(999) }.to raise_error(ExponentialCMS::ProblemError) { |error|
       expect(error.status).to eq(404)
