@@ -1,0 +1,89 @@
+name: Release
+
+# A tag v<version> on main whose version is the one in VERSION becomes a GitHub release with the gem attached and,
+# once the owner has added the trusted publisher on rubygems.org (OWNER-CHECKLIST.md) and set the repository variable
+# RUBYGEMS_TRUSTED_PUBLISHING to true, the gem exponentialcms-client on RubyGems: trusted publishing (OIDC), no
+# stored API key. A published version is never changed or replaced; the next fix is the next version (0.0.9, 0.0.10).
+
+on:
+  push:
+    tags: ['v*']
+  # A tag whose push started no run, or RubyGems after the trusted publisher was added: run it by hand
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'The existing tag v<version> to release'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  github:
+    name: GitHub release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.inputs.tag || github.ref }}
+      - name: The tag being released
+        run: echo "TAG=${{ github.event.inputs.tag || github.ref_name }}" >> "$GITHUB_ENV"
+      - name: The tag is on main and is the version of VERSION
+        run: |
+          version=$(cat VERSION)
+          if [ "$TAG" != "v$version" ]; then echo "::error::the tag $TAG is not v$version"; exit 1; fi
+          git fetch --quiet origin main
+          git merge-base --is-ancestor "$(git rev-parse HEAD)" origin/main || { echo "::error::the tag is not on main"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - run: bundle exec rspec
+      - name: Build the gem
+        run: |
+          gem build exponentialcms-client.gemspec
+          mkdir -p dist && mv "exponentialcms-client-$VERSION.gem" dist/
+          (cd dist && sha256sum * > SHA256SUMS)
+      - name: GitHub release with the gem
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "the release $TAG exists; it is never changed"; exit 0; fi
+          notes=$(awk "/^## $VERSION\$/{f=1;next} /^## /{f=0} f" CHANGELOG.md)
+          gh release create "$TAG" --title "$TAG" --notes "$notes" dist/*
+
+  rubygems:
+    name: RubyGems (trusted publishing)
+    needs: github
+    if: vars.RUBYGEMS_TRUSTED_PUBLISHING == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.inputs.tag || github.ref }}
+      - name: Never a version that is on RubyGems already
+        run: |
+          version=$(cat VERSION)
+          if curl -fsS -o /dev/null "https://rubygems.org/api/v2/rubygems/exponentialcms-client/versions/$version.json"; then
+            echo "exponentialcms-client $version is on RubyGems already"; echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+      - if: env.SKIP != '1'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      # rake release: builds the gem and pushes it; the tag exists already, so it neither tags nor pushes to git
+      - if: env.SKIP != '1'
+        uses: rubygems/release-gem@v1

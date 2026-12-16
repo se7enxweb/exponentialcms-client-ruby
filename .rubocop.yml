@@ -1,0 +1,33 @@
+# RuboCop checks the code written by hand. The generated client (lib/exponentialcms-client*, docs/) is what
+# OpenAPI Generator writes and is never edited; CI checks it is current instead.
+AllCops:
+  TargetRubyVersion: 3.1
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - 'lib/exponentialcms-client.rb'
+    - 'lib/exponentialcms-client/**/*'
+    - 'build/**/*'
+    - 'vendor/**/*'
+
+Layout/LineLength:
+  Max: 120
+
+# keyword arguments mirror the parameters of the contract
+Metrics/ParameterLists:
+  CountKeywordArgs: false
+
+Metrics/ClassLength:
+  Max: 200
+
+Metrics/MethodLength:
+  Max: 20
+
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+
+# the gem name is exponentialcms-client, so its entry file is lib/exponentialcms-client.rb (generated)
+Naming/FileName:
+  Exclude:
+    - 'exponentialcms-client.gemspec'
