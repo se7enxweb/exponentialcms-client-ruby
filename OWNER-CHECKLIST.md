@@ -5,7 +5,14 @@ the gem attached. RubyGems uses **trusted publishing**: GitHub Actions proves to
 workflow is asking (OIDC), so no API key is stored anywhere. The gem does not exist on RubyGems yet; a *pending*
 trusted publisher reserves it for this workflow, and the first publish creates it.
 
-Nothing was created on anyone's behalf: no account, no key, no publisher.
+**State (2026-12-16): done.** The owner created the pending trusted publisher; the variable
+`RUBYGEMS_TRUSTED_PUBLISHING` is `true`; the Release workflow published 0.0.1
+(<https://rubygems.org/gems/exponentialcms-client>), and the pending publisher became the gem's trusted publisher.
+Every later tag `v<version>` is published by itself. The steps below are kept for the record and for another gem.
+
+The first push names the owning account: `owner: "258592"` (the immutable id of the rubygems.org account) is passed
+to `rubygems/release-gem` (1.5.0 or later, pinned by commit in release.yml); a pending publisher rejects a first push
+that does not name it. Later pushes do not need it, and keeping it is harmless.
 
 ## 1. Add the pending trusted publisher (rubygems.org)
 
