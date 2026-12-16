@@ -31,3 +31,6 @@ Metrics/BlockLength:
 Naming/FileName:
   Exclude:
     - 'exponentialcms-client.gemspec'
+
+Metrics/AbcSize:
+  Max: 20
