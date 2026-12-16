@@ -1,0 +1,10 @@
+--markup markdown
+--no-private
+--title "exponentialcms-client"
+lib/exponentialcms/**/*.rb
+lib/exponentialcms-client.rb
+lib/exponentialcms-client/**/*.rb
+-
+README.md
+CHANGELOG.md
+LICENSING.md
