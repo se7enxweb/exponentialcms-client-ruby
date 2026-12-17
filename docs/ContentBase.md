@@ -20,7 +20,7 @@
 | **url** | **String** | The address on the site, in this siteaccess. |  |
 | **location** | [**Location**](Location.md) |  |  |
 | **href** | **String** | This content in the API. |  |
-| **fields** | **Hash&lt;String, Object&gt;** |  |  |
+| **fields** | **Object** |  |  |
 
 ## Example
 

@@ -265,7 +265,8 @@ opts = {
   sort: 'PATH', # String | What the list is sorted by; default: the sorting of the parent location.
   order: 'ASC', # String | ASC or DESC (with sort).
   _class: '_class_example', # String | Comma separated class identifiers: only these.
-  depth: 56 # Integer | How deep (default 1: the children).
+  depth: 56, # Integer | How deep (default 1: the children).
+  if_none_match: 'if_none_match_example' # String | The ETag of an answer the client has: 304 when it is still current.
 }
 
 begin
@@ -309,6 +310,7 @@ end
 | **order** | **String** | ASC or DESC (with sort). | [optional] |
 | **_class** | **String** | Comma separated class identifiers: only these. | [optional] |
 | **depth** | **Integer** | How deep (default 1: the children). | [optional] |
+| **if_none_match** | **String** | The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
@@ -326,9 +328,11 @@ end
 
 ## resolve_path
 
-> <Content> resolve_path(path, opts)
+> <Content> resolve_path(opts)
 
 The content at a URL alias of the site (/about/company).
+
+Send urlAlias; path is the same parameter under its old name, deprecated. One of them is required (400 without).
 
 ### Examples
 
@@ -342,8 +346,9 @@ ExponentialCMS.configure do |config|
 end
 
 api_instance = ExponentialCMS::ContentApi.new
-path = 'path_example' # String | The URL alias; / is the root of the siteaccess.
 opts = {
+  url_alias: 'url_alias_example', # String | The URL alias; / is the root of the siteaccess.
+  path: 'path_example', # String | Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent.
   lang: 'lang_example', # String | The translation to read (eng-GB); default: the siteaccess languages in order.
   image_aliases: 'image_aliases_example', # String | Comma separated image aliases each image field lists (default rest.ini ImageAliases[]).
   if_none_match: 'if_none_match_example' # String | The ETag of an answer the client has: 304 when it is still current.
@@ -351,7 +356,7 @@ opts = {
 
 begin
   # The content at a URL alias of the site (/about/company).
-  result = api_instance.resolve_path(path, opts)
+  result = api_instance.resolve_path(opts)
   p result
 rescue ExponentialCMS::ApiError => e
   puts "Error when calling ContentApi->resolve_path: #{e}"
@@ -362,12 +367,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<Content>, Integer, Hash)> resolve_path_with_http_info(path, opts)
+> <Array(<Content>, Integer, Hash)> resolve_path_with_http_info(opts)
 
 ```ruby
 begin
   # The content at a URL alias of the site (/about/company).
-  data, status_code, headers = api_instance.resolve_path_with_http_info(path, opts)
+  data, status_code, headers = api_instance.resolve_path_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <Content>
@@ -380,7 +385,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **path** | **String** | The URL alias; / is the root of the siteaccess. |  |
+| **url_alias** | **String** | The URL alias; / is the root of the siteaccess. | [optional] |
+| **path** | **String** | Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent. | [optional] |
 | **lang** | **String** | The translation to read (eng-GB); default: the siteaccess languages in order. | [optional] |
 | **image_aliases** | **String** | Comma separated image aliases each image field lists (default rest.ini ImageAliases[]). | [optional] |
 | **if_none_match** | **String** | The ETag of an answer the client has: 304 when it is still current. | [optional] |
@@ -425,7 +431,8 @@ opts = {
   image_aliases: 'image_aliases_example', # String | Comma separated image aliases each image field lists (default rest.ini ImageAliases[]).
   limit: 56, # Integer | Items per page (rest.ini DefaultLimit, at most MaxLimit).
   offset: 56, # Integer | Items to skip.
-  cursor: 'cursor_example' # String | The nextCursor of the page before (instead of offset).
+  cursor: 'cursor_example', # String | The nextCursor of the page before (instead of offset).
+  if_none_match: 'if_none_match_example' # String | The ETag of an answer the client has: 304 when it is still current.
 }
 
 begin
@@ -467,6 +474,7 @@ end
 | **limit** | **Integer** | Items per page (rest.ini DefaultLimit, at most MaxLimit). | [optional] |
 | **offset** | **Integer** | Items to skip. | [optional] |
 | **cursor** | **String** | The nextCursor of the page before (instead of offset). | [optional] |
+| **if_none_match** | **String** | The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 

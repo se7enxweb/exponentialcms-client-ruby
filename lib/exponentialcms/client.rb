@@ -262,7 +262,8 @@ module ExponentialCMS
       end
     end
 
-    # The content at a URL path of the site, e.g. /About-us (GET /resolve).
+    # The content at a URL alias of the site, e.g. /About-us (GET /resolve). The alias is sent as urlAlias and as
+    # path: a kernel before the 6.0.15 contract knows only path, a current one takes urlAlias when both are sent.
     # @param path [String]
     # @return [ExponentialCMS::Content]
     def resolve(path, lang: nil, image_aliases: nil)
@@ -272,7 +273,8 @@ module ExponentialCMS
     # {#resolve}, conditional (see {#content_response}).
     # @return [ExponentialCMS::Response]
     def resolve_response(path, lang: nil, image_aliases: nil, if_none_match: nil)
-      send_request { @content_api.resolve_path_with_http_info(path, read_options(lang, image_aliases, if_none_match)) }
+      options = read_options(lang, image_aliases, if_none_match).merge(url_alias: path, path: path)
+      send_request { @content_api.resolve_path_with_http_info(options) }
     end
 
     # A full text search (GET /search).

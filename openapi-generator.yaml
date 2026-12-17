@@ -3,7 +3,7 @@
 # needs libcurl), and any other adapter or middleware (retries, logging, instrumentation) can be plugged in.
 gemName: exponentialcms-client
 moduleName: ExponentialCMS
-gemVersion: 0.0.1
+gemVersion: 0.0.2
 library: faraday
 gemRequiredRubyVersion: '>= 3.1'
 gemHomepage: https://github.com/se7enxweb/exponentialcms-client-ruby

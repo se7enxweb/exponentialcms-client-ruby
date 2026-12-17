@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost*
 
 ## get_class
 
-> <ContentClass> get_class(identifier)
+> <ContentClass> get_class(identifier, opts)
 
 One content class.
 
@@ -27,10 +27,13 @@ end
 
 api_instance = ExponentialCMS::ClassesApi.new
 identifier = 'identifier_example' # String | The class identifier.
+opts = {
+  if_none_match: 'if_none_match_example' # String | The ETag of an answer the client has: 304 when it is still current.
+}
 
 begin
   # One content class.
-  result = api_instance.get_class(identifier)
+  result = api_instance.get_class(identifier, opts)
   p result
 rescue ExponentialCMS::ApiError => e
   puts "Error when calling ClassesApi->get_class: #{e}"
@@ -41,12 +44,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ContentClass>, Integer, Hash)> get_class_with_http_info(identifier)
+> <Array(<ContentClass>, Integer, Hash)> get_class_with_http_info(identifier, opts)
 
 ```ruby
 begin
   # One content class.
-  data, status_code, headers = api_instance.get_class_with_http_info(identifier)
+  data, status_code, headers = api_instance.get_class_with_http_info(identifier, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ContentClass>
@@ -60,6 +63,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **identifier** | **String** | The class identifier. |  |
+| **if_none_match** | **String** | The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
@@ -77,7 +81,7 @@ end
 
 ## list_classes
 
-> <ContentClassList> list_classes
+> <ContentClassList> list_classes(opts)
 
 The content classes of the API and their fields.
 
@@ -93,10 +97,13 @@ ExponentialCMS.configure do |config|
 end
 
 api_instance = ExponentialCMS::ClassesApi.new
+opts = {
+  if_none_match: 'if_none_match_example' # String | The ETag of an answer the client has: 304 when it is still current.
+}
 
 begin
   # The content classes of the API and their fields.
-  result = api_instance.list_classes
+  result = api_instance.list_classes(opts)
   p result
 rescue ExponentialCMS::ApiError => e
   puts "Error when calling ClassesApi->list_classes: #{e}"
@@ -107,12 +114,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ContentClassList>, Integer, Hash)> list_classes_with_http_info
+> <Array(<ContentClassList>, Integer, Hash)> list_classes_with_http_info(opts)
 
 ```ruby
 begin
   # The content classes of the API and their fields.
-  data, status_code, headers = api_instance.list_classes_with_http_info
+  data, status_code, headers = api_instance.list_classes_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ContentClassList>
@@ -123,7 +130,9 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **if_none_match** | **String** | The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
