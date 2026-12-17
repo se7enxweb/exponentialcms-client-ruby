@@ -68,7 +68,7 @@ RSpec.describe ExponentialCMS::Client do
   end
 
   it 'resolves a path and searches' do
-    stub_request(:get, "#{base}/resolve").with(query: { 'path' => '/About-us' })
+    stub_request(:get, "#{base}/resolve").with(query: { 'urlAlias' => '/About-us', 'path' => '/About-us' })
                                          .to_return(body: fixture('content.json'), headers: json)
     stub_request(:get, "#{base}/search").with(query: { 'q' => 'team', 'class' => 'article', 'parentLocationId' => '2' })
                                         .to_return(body: fixture('children.json'), headers: json)

@@ -11,6 +11,9 @@
 - Updated: `GET /resolve` takes `urlAlias`; `path` is deprecated and still accepted.
 - Updated: `Content` is one object schema instead of an `allOf`, every cacheable GET takes `If-None-Match`, and eztags
   fields carry `<field>_tags`.
+- Updated: `ExponentialCMS::Client#resolve` sends the address as both `urlAlias` and `path`, so it reads the same
+  content on installations before the 6.0.15 contract (which know only `path`) and on current ones (which take
+  `urlAlias` when both are sent). The generated `resolve_path` now takes both as options.
 
 ## 0.0.1
 
