@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost*
 
 ## get_open_api_document
 
-> Object get_open_api_document
+> Object get_open_api_document(opts)
 
 This document (also at /api/openapi.json).
 
@@ -26,10 +26,13 @@ ExponentialCMS.configure do |config|
 end
 
 api_instance = ExponentialCMS::ContractApi.new
+opts = {
+  if_none_match: 'if_none_match_example' # String | The ETag of an answer the client has: 304 when it is still current.
+}
 
 begin
   # This document (also at /api/openapi.json).
-  result = api_instance.get_open_api_document
+  result = api_instance.get_open_api_document(opts)
   p result
 rescue ExponentialCMS::ApiError => e
   puts "Error when calling ContractApi->get_open_api_document: #{e}"
@@ -40,12 +43,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> get_open_api_document_with_http_info
+> <Array(Object, Integer, Hash)> get_open_api_document_with_http_info(opts)
 
 ```ruby
 begin
   # This document (also at /api/openapi.json).
-  data, status_code, headers = api_instance.get_open_api_document_with_http_info
+  data, status_code, headers = api_instance.get_open_api_document_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -56,7 +59,9 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **if_none_match** | **String** | The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
@@ -74,7 +79,7 @@ This endpoint does not need any parameter.
 
 ## get_version
 
-> <Version> get_version
+> <Version> get_version(opts)
 
 The API version, the kernel version and the schema hashes.
 
@@ -90,10 +95,13 @@ ExponentialCMS.configure do |config|
 end
 
 api_instance = ExponentialCMS::ContractApi.new
+opts = {
+  if_none_match: 'if_none_match_example' # String | The ETag of an answer the client has: 304 when it is still current.
+}
 
 begin
   # The API version, the kernel version and the schema hashes.
-  result = api_instance.get_version
+  result = api_instance.get_version(opts)
   p result
 rescue ExponentialCMS::ApiError => e
   puts "Error when calling ContractApi->get_version: #{e}"
@@ -104,12 +112,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<Version>, Integer, Hash)> get_version_with_http_info
+> <Array(<Version>, Integer, Hash)> get_version_with_http_info(opts)
 
 ```ruby
 begin
   # The API version, the kernel version and the schema hashes.
-  data, status_code, headers = api_instance.get_version_with_http_info
+  data, status_code, headers = api_instance.get_version_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <Version>
@@ -120,7 +128,9 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **if_none_match** | **String** | The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
