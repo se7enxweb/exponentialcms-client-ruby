@@ -159,6 +159,8 @@ docs/EditorialContentResult.md
 docs/EditorialDiff.md
 docs/EditorialDiffField.md
 docs/EditorialDraftsCreateRequest.md
+docs/EditorialDraftsPublishRequest.md
+docs/EditorialDraftsUpdateRequest.md
 docs/EditorialEditing.md
 docs/EditorialEditingItem.md
 docs/EditorialField.md
@@ -622,6 +624,8 @@ lib/exponentialcms-client/models/editorial_content_result.rb
 lib/exponentialcms-client/models/editorial_diff.rb
 lib/exponentialcms-client/models/editorial_diff_field.rb
 lib/exponentialcms-client/models/editorial_drafts_create_request.rb
+lib/exponentialcms-client/models/editorial_drafts_publish_request.rb
+lib/exponentialcms-client/models/editorial_drafts_update_request.rb
 lib/exponentialcms-client/models/editorial_editing.rb
 lib/exponentialcms-client/models/editorial_editing_item.rb
 lib/exponentialcms-client/models/editorial_field.rb
