@@ -4,19 +4,19 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **node_id** | **Integer** |  |  |
-| **read** | **Boolean** |  |  |
-| **edit** | **Boolean** |  |  |
-| **remove** | **Boolean** |  |  |
-| **hide** | **Boolean** |  |  |
-| **move** | **Boolean** | Move it away (where to is checked per target). |  |
-| **add_location** | **Boolean** |  |  |
-| **remove_location** | **Boolean** |  |  |
-| **create** | **Boolean** | Create something below it. |  |
-| **create_classes** | **Array&lt;String&gt;** | The classes the requester may create below it (identifiers). |  |
-| **edit_languages** | **Array&lt;String&gt;** | The languages of the content the requester may edit (locales). |  |
-| **create_languages** | **Array&lt;String&gt;** | The languages the requester may add a translation in. |  |
-| **diff** | **Boolean** | Compare its versions. |  |
+| **node_id** | **Integer** | The node asked for. |  |
+| **read** | **Boolean** | Read it (content/read with its limitations). |  |
+| **edit** | **Boolean** | Edit its content (content/edit). |  |
+| **remove** | **Boolean** | Remove it (content/remove). |  |
+| **hide** | **Boolean** | Hide and reveal it (content/hide). |  |
+| **move** | **Boolean** | Move it away (content/move; where to is checked per target). |  |
+| **add_location** | **Boolean** | Place its content at one more location. |  |
+| **remove_location** | **Boolean** | Remove this location of its content. |  |
+| **create** | **Boolean** | Create something below it: true exactly when createClasses is not empty. |  |
+| **create_classes** | **Array&lt;String&gt;** | The identifiers of the classes the requester may create below it (content/create with its class and parent class limitations); empty when none. |  |
+| **edit_languages** | **Array&lt;String&gt;** | The locales of the translations of its content the requester may edit (eng-GB ...). |  |
+| **create_languages** | **Array&lt;String&gt;** | The locales the requester may add a translation of its content in. |  |
+| **diff** | **Boolean** | Compare the versions of its content (content/diff). |  |
 
 ## Example
 

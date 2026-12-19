@@ -14,6 +14,7 @@ All URIs are relative to *http://localhost*
 | [**editorial_drafts_discard**](EditorialApi.md#editorial_drafts_discard) | **POST** /editorial/objects/{objectId}/versions/{version}/discard | Discards a draft the requester may remove. |
 | [**editorial_drafts_form**](EditorialApi.md#editorial_drafts_form) | **GET** /editorial/objects/{objectId}/versions/{version}/form | What the edit form of a draft of the requester shows (content/edit/edit.tpl): the object, its class, the language, the fields with their datatype and stored value, and the session&#39;s form token. The form posts to content/edit. |
 | [**editorial_drafts_publish**](EditorialApi.md#editorial_drafts_publish) | **POST** /editorial/objects/{objectId}/versions/{version}/publish | Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply). |
+| [**editorial_drafts_update**](EditorialApi.md#editorial_drafts_update) | **PATCH** /editorial/objects/{objectId}/versions/{version} | Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft). |
 | [**editorial_editing**](EditorialApi.md#editorial_editing) | **GET** /editorial/objects/{objectId}/editing | Who is editing an object: its drafts changed in the last hour, by version, language and author id. |
 | [**editorial_inbox**](EditorialApi.md#editorial_inbox) | **GET** /editorial/inbox | The collaboration inbox of the requester: approvals and other items, newest first. |
 | [**editorial_location_add**](EditorialApi.md#editorial_location_add) | **POST** /editorial/objects/{objectId}/locations | Places content at one more location (GraphQL addLocation). |
@@ -493,6 +494,7 @@ end
 api_instance = ExponentialCMS::EditorialApi.new
 content_object_id = 56 # Integer | 
 opts = {
+  if_match: 'if_match_example', # String | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
   editorial_drafts_create_request: ExponentialCMS::EditorialDraftsCreateRequest.new # EditorialDraftsCreateRequest | 
 }
 
@@ -528,6 +530,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **content_object_id** | **Integer** |  |  |
+| **if_match** | **String** | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] |
 | **editorial_drafts_create_request** | [**EditorialDraftsCreateRequest**](EditorialDraftsCreateRequest.md) |  | [optional] |
 
 ### Return type
@@ -694,11 +697,11 @@ end
 
 ## editorial_drafts_publish
 
-> <EditorialScheduleResult> editorial_drafts_publish(content_object_id, version)
+> <EditorialScheduleResult> editorial_drafts_publish(content_object_id, version, opts)
 
 Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
 
-Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match (the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
 
 ### Examples
 
@@ -714,10 +717,14 @@ end
 api_instance = ExponentialCMS::EditorialApi.new
 content_object_id = 56 # Integer | 
 version = 56 # Integer | 
+opts = {
+  if_match: 'if_match_example', # String | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+  editorial_drafts_publish_request: ExponentialCMS::EditorialDraftsPublishRequest.new # EditorialDraftsPublishRequest | 
+}
 
 begin
   # Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
-  result = api_instance.editorial_drafts_publish(content_object_id, version)
+  result = api_instance.editorial_drafts_publish(content_object_id, version, opts)
   p result
 rescue ExponentialCMS::ApiError => e
   puts "Error when calling EditorialApi->editorial_drafts_publish: #{e}"
@@ -728,12 +735,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<EditorialScheduleResult>, Integer, Hash)> editorial_drafts_publish_with_http_info(content_object_id, version)
+> <Array(<EditorialScheduleResult>, Integer, Hash)> editorial_drafts_publish_with_http_info(content_object_id, version, opts)
 
 ```ruby
 begin
   # Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
-  data, status_code, headers = api_instance.editorial_drafts_publish_with_http_info(content_object_id, version)
+  data, status_code, headers = api_instance.editorial_drafts_publish_with_http_info(content_object_id, version, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <EditorialScheduleResult>
@@ -748,6 +755,8 @@ end
 | ---- | ---- | ----------- | ----- |
 | **content_object_id** | **Integer** |  |  |
 | **version** | **Integer** |  |  |
+| **if_match** | **String** | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] |
+| **editorial_drafts_publish_request** | [**EditorialDraftsPublishRequest**](EditorialDraftsPublishRequest.md) |  | [optional] |
 
 ### Return type
 
@@ -759,7 +768,84 @@ end
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json, application/problem+json
+
+
+## editorial_drafts_update
+
+> <EditorialVersion> editorial_drafts_update(content_object_id, version, editorial_drafts_update_request, opts)
+
+Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
+
+The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. The answer carries the new ETag. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+
+### Examples
+
+```ruby
+require 'time'
+require 'exponentialcms-client'
+# setup authorization
+ExponentialCMS.configure do |config|
+  # Configure Bearer authorization: bearer
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ExponentialCMS::EditorialApi.new
+content_object_id = 56 # Integer | 
+version = 56 # Integer | 
+editorial_drafts_update_request = ExponentialCMS::EditorialDraftsUpdateRequest.new({fields: [ExponentialCMS::EditorialField.new({identifier: 'identifier_example'})]}) # EditorialDraftsUpdateRequest | 
+opts = {
+  if_match: 'if_match_example' # String | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+}
+
+begin
+  # Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
+  result = api_instance.editorial_drafts_update(content_object_id, version, editorial_drafts_update_request, opts)
+  p result
+rescue ExponentialCMS::ApiError => e
+  puts "Error when calling EditorialApi->editorial_drafts_update: #{e}"
+end
+```
+
+#### Using the editorial_drafts_update_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<EditorialVersion>, Integer, Hash)> editorial_drafts_update_with_http_info(content_object_id, version, editorial_drafts_update_request, opts)
+
+```ruby
+begin
+  # Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
+  data, status_code, headers = api_instance.editorial_drafts_update_with_http_info(content_object_id, version, editorial_drafts_update_request, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <EditorialVersion>
+rescue ExponentialCMS::ApiError => e
+  puts "Error when calling EditorialApi->editorial_drafts_update_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **content_object_id** | **Integer** |  |  |
+| **version** | **Integer** |  |  |
+| **editorial_drafts_update_request** | [**EditorialDraftsUpdateRequest**](EditorialDraftsUpdateRequest.md) |  |  |
+| **if_match** | **String** | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] |
+
+### Return type
+
+[**EditorialVersion**](EditorialVersion.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json, application/problem+json
 
 

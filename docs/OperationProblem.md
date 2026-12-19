@@ -11,6 +11,7 @@
 | **code** | **String** |  |  |
 | **request_id** | **String** |  | [optional] |
 | **errors** | [**Array&lt;OperationProblemErrorsInner&gt;**](OperationProblemErrorsInner.md) | With code invalid (and some others): what failed, as sentences or as field and message. | [optional] |
+| **current_version** | **Integer** | With code conflict of a publish with expectedVersion: the version published now. | [optional] |
 
 ## Example
 
@@ -24,7 +25,8 @@ instance = ExponentialCMS::OperationProblem.new(
   detail: null,
   code: null,
   request_id: null,
-  errors: null
+  errors: null,
+  current_version: null
 )
 ```
 
