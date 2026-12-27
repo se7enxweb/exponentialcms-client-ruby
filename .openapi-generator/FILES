@@ -334,6 +334,8 @@ docs/Problem.md
 docs/Range.md
 docs/Rating.md
 docs/RichText.md
+docs/RichTextCustomTag.md
+docs/RichTextCustomTagAttribute.md
 docs/RichTextLink.md
 docs/RolesApi.md
 docs/RolesAssignment.md
@@ -785,6 +787,8 @@ lib/exponentialcms-client/models/problem.rb
 lib/exponentialcms-client/models/range.rb
 lib/exponentialcms-client/models/rating.rb
 lib/exponentialcms-client/models/rich_text.rb
+lib/exponentialcms-client/models/rich_text_custom_tag.rb
+lib/exponentialcms-client/models/rich_text_custom_tag_attribute.rb
 lib/exponentialcms-client/models/rich_text_link.rb
 lib/exponentialcms-client/models/roles_assignment.rb
 lib/exponentialcms-client/models/roles_assignments.rb
